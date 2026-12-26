@@ -3,6 +3,8 @@
 [![CI](https://github.com/aman5062/tokenpace/actions/workflows/ci.yml/badge.svg)](https://github.com/aman5062/tokenpace/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[Documentation](https://aman5062.github.io/tokenpace/) · [Fix OpenAI 429 errors](https://aman5062.github.io/tokenpace/openai-429-rate-limit/) · [API](https://aman5062.github.io/tokenpace/api/)
+
 **Send as many AI requests as your limits allow, without hitting them.** tokenpace queues requests, counts tokens, follows the provider's limit headers and retries safely.
 
 - **Counts requests and tokens**, per minute and per day, with input and output tokens together or apart

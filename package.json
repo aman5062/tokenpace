@@ -27,7 +27,7 @@
   "bugs": {
     "url": "https://github.com/aman5062/tokenpace/issues"
   },
-  "homepage": "https://github.com/aman5062/tokenpace#readme",
+  "homepage": "https://aman5062.github.io/tokenpace/",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -56,12 +56,16 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "test:redis": "REDIS_URL=${REDIS_URL:-redis://127.0.0.1:6379} vitest run test/redis.test.ts"
+    "test:redis": "REDIS_URL=${REDIS_URL:-redis://127.0.0.1:6379} vitest run test/redis.test.ts",
+    "site": "node site/build.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
     "ioredis": "^6.2.0",
+    "marked": "^18.4.4",
     "openai": "^7.82.1",
     "redis": "^6.4.0",
     "tsup": "^9.0.0",
