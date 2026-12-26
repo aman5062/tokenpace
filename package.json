@@ -1,0 +1,71 @@
+{
+  "name": "tokenpace",
+  "version": "0.1.0",
+  "description": "Rate-limited queue for AI APIs. Stays under request and token limits, reads provider headers, retries safely, and works across processes with Redis.",
+  "keywords": [
+    "rate-limit",
+    "rate-limiter",
+    "queue",
+    "llm",
+    "ai",
+    "openai",
+    "anthropic",
+    "tokens",
+    "tpm",
+    "rpm",
+    "retry",
+    "backoff",
+    "redis",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Aman Kumar Keshri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aman5062/tokenpace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aman5062/tokenpace/issues"
+  },
+  "homepage": "https://github.com/aman5062/tokenpace#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "test:redis": "REDIS_URL=${REDIS_URL:-redis://127.0.0.1:6379} vitest run test/redis.test.ts"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@types/node": "^26.6.12",
+    "ioredis": "^6.2.0",
+    "openai": "^7.82.1",
+    "redis": "^6.4.0",
+    "tsup": "^9.0.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}
